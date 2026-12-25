@@ -488,6 +488,14 @@ body{ padding: 5px; font-size: 15px; }
 .metoo-chart-label{font-size:.89em;font-weight:750;line-height:1.35;padding:0 10px 5px;}
 .metoo-chart-wrap .metoo-figures{margin:0;padding:7px 4px 12px;}
 
+
+/* #MeToo: titre à compléter. */
+.metoo-headline{background:#fff;border:1px solid #d5e0dc;border-left:4px solid #087b69;border-radius:10px;padding:12px 14px;margin:12px 0;color:#243b49;line-height:1.55;}
+.metoo-headline>span{display:block;color:#56746c;font-size:.75em;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+.metoo-headline strong{font-family:Georgia,'Times New Roman',serif;font-size:1.13em;}
+.metoo-blank{display:inline-block;min-width:3.6em;border-bottom:2px solid #087b69;color:#087b69;}
+.metoo-headline-correct{background:#fff;border-color:#96c9ab;border-left-color:#21834c;}
+.metoo-headline-correct mark{background:#dff4e6;color:#164e2d;padding:1px 3px;border-radius:3px;}
 </style>
 </head>
 
@@ -806,14 +814,14 @@ const metooQuestions = [
 {
   title: 'De l’initiative locale au mouvement mondial',
   question: 'Le thème du concours est « #MeToo : 10 ans après ». Pourquoi prend-on l’année 2017 comme point de départ, alors que le mouvement est plus ancien ?',
-  visual: '<div class="metoo-timeline"><div><strong>2006</strong><span>Aux États-Unis, Tarana Burke lance « Me Too » (« moi aussi »), une initiative de soutien aux victimes de violences sexuelles, en particulier aux jeunes filles et femmes noires.</span></div><div><strong>2017</strong><span>Après des révélations sur les violences sexuelles dans le cinéma, le hashtag #MeToo prend une ampleur internationale. Les témoignages se multiplient sur les réseaux sociaux.</span></div><div><strong>2021</strong><span>En France, le hashtag #MeTooInceste rend notamment visibles les témoignages de victimes de violences sexuelles au sein de leur famille.</span></div></div>',
+  visual: '<div class="metoo-timeline"><div><strong>2006</strong><span>Aux États-Unis, Tarana Burke lance « Me Too » (« moi aussi »), une initiative de soutien aux victimes de violences sexuelles, en particulier aux jeunes filles et femmes noires.</span></div><div><strong>2017</strong><span>Après des révélations sur les violences sexuelles dans le cinéma, le hashtag #MeToo prend une ampleur internationale. Les témoignages se multiplient sur les réseaux sociaux.</span></div><div><strong>2021</strong><span>En France, le hashtag #MeTooThéâtre rend visibles les témoignages de personnes ayant subi des violences sexistes et sexuelles dans le milieu du théâtre.</span></div></div>',
   direct: true,
   hints: [],
-  answers: ['C’est l’année de la création du tout premier mouvement Me Too.', 'C’est l’année où le mouvement a acquis une visibilité mondiale grâce à une vague de témoignages.', 'C’est l’année où toutes les déclinaisons du hashtag, dont #MeTooInceste, sont apparues.'], correct: 1,
-  explanation: '2017 marque un tournant : une mobilisation qui existait auparavant se diffuse à l’échelle mondiale. Le hashtag permet de donner une dimension collective à des témoignages individuels. Par la suite, différentes déclinaisons, comme #MeTooInceste, contribuent à rendre visibles des violences dans d’autres contextes. Dix ans après 2017, on peut donc s’interroger sur ce que cette prise de parole collective a changé.',
+  answers: ['C’est l’année de la création du tout premier mouvement Me Too.', 'C’est l’année où le mouvement a acquis une visibilité mondiale grâce à une vague de témoignages.', 'C’est l’année où toutes les déclinaisons du hashtag, dont #MeTooThéâtre, sont apparues.'], correct: 1,
+  explanation: '2017 marque un tournant : une mobilisation qui existait auparavant se diffuse à l’échelle mondiale. Le hashtag permet de donner une dimension collective à des témoignages individuels. Par la suite, différentes déclinaisons, comme #MeTooThéâtre, contribuent à rendre visibles des violences dans d’autres contextes. Dix ans après 2017, on peut donc s’interroger sur ce que cette prise de parole collective a changé.',
   words: ['solidarité', 'mobilisation', 'parole collective', 'invisibilisation'],
   sourceLabel: 'Me Too Movement — histoire du mouvement', source: 'https://metoomvmt.org/get-to-know-us/history-inception/',
-  extraSourceLabel: 'France Télévisions — Inceste, la fin d’un tabou ? (janvier 2021)', extraSource: 'https://www.francetvpro.fr/contenu-de-presse/8272168'
+  extraSourceLabel: 'TF1 Info — #MeTooThéâtre : des témoignages dénoncent des violences sexuelles dans le milieu théâtral (octobre 2021)', extraSource: 'https://www.tf1info.fr/culture/metootheatre-marie-coquille-chambel-des-temoignages-denoncent-des-violences-sexuelles-dans-le-milieu-theatral-2198419.html'
 },
 {
   title: 'Cent personnes, combien de plaintes ?',
@@ -825,27 +833,29 @@ const metooQuestions = [
   sourceLabel: 'SSMSI, Chiffres clés 2026, p. 10 (enquête VRS, faits subis en 2024)', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-11/SSMSI%20Chiffres%20cle%CC%81s%202026.pdf#page=10'
 },
 {
-title: 'Même chiffre, différents récits',
-  question: 'Quel titre donneriez-vous à un article sur ces chiffres ? Choisissez celui que ces données permettent réellement d’affirmer.',
-  visual: '<div class="metoo-chart-wrap"><div class="metoo-chart-label">Nombre de victimes de violences sexuelles enregistrées par la police et la gendarmerie en France</div><div class="metoo-figures"><div><span>2017</span><strong>≈ 57 000</strong></div><b aria-hidden="true">→</b><div><span>2025</span><strong>≈ 132 000</strong></div></div></div>',
-  hints: ['Faites attention à la période et aux quantités : les deux nombres sont des chiffres annuels. Ce ne sont ni un total sur huit ans ni l’écart entre 2017 et 2025.'],
-  answers: ['« Violences sexuelles : le nombre de victimes enregistrées a triplé depuis 2017 »', '« Violences sexuelles : le nombre de victimes enregistrées a plus que doublé en huit ans »', '« Violences sexuelles : 75 000 victimes enregistrées en 2025 »', '« Violences sexuelles : 132 000 victimes enregistrées au total entre 2017 et 2025 »'], correct: 1,
-  explanation: 'Le nombre de victimes enregistrées a été multiplié par environ 2,3 : il a plus que doublé, mais n’a pas triplé. Environ 75 000 correspond à l’écart entre les deux années, et 132 000 au nombre enregistré pour la seule année 2025, pas au total sur huit ans. Attention, ces chiffres mesurent les victimes enregistrées, pas toutes les violences effectivement commises. La médiatisation, la prise de parole et l’évolution des pratiques d’enregistrement peuvent contribuer à la hausse, sans que ces données permettent d’en isoler les causes. Le choix des mots et des chiffres change le récit que l’on fait de ces violences.',
+  title: 'Un seul mot peut tout changer',
+  question: 'Vous êtes journaliste. À partir de ces chiffres, corrigez le titre ci-dessous en ajoutant un seul mot après « victimes », pour qu’il décrive précisément la statistique.',
+  visual: '<div class="metoo-chart-wrap"><div class="metoo-chart-label">Nombre de victimes de violences sexuelles enregistrées par la police et la gendarmerie en France</div><div class="metoo-figures"><div><span>2017</span><strong>≈ 57 000</strong></div><b aria-hidden="true">→</b><div><span>2025</span><strong>≈ 132 000</strong></div></div></div><div class="metoo-headline"><span>Titre à corriger</span><strong>« Violences sexuelles : le nombre de victimes <span class="metoo-blank" aria-label="mot à ajouter">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> a plus que doublé depuis 2017 »</strong></div>',
+  type: 'text', textKind: 'headline', textLabel: 'Le mot à ajouter', textPlaceholder: 'Écrivez le mot manquant…',
+  hints: ['Souvenez-vous de la question précédente : toutes les victimes ne portent pas plainte. Que comptent précisément les services de police et de gendarmerie ?'],
+  answers: ['enregistrées (ou recensées, comptabilisées)'], correct: 0,
+  explanation: 'Le mot « enregistrées » change le sens du titre : il précise que l’on compte les victimes connues et enregistrées par la police et la gendarmerie, et non toutes les personnes ayant subi des violences. Leur nombre a plus que doublé depuis 2017, mais ces chiffres ne permettent pas d’en déduire une hausse identique des violences réellement commises. La prise de parole, les signalements et les pratiques d’enregistrement peuvent contribuer à l’évolution des chiffres. Choisir les mots justes est essentiel pour raconter une réalité sans la déformer.',
+  revealVisual: '<div class="metoo-headline metoo-headline-correct"><span>Titre corrigé</span><strong>« Violences sexuelles : le nombre de victimes <mark>enregistrées</mark> a plus que doublé depuis 2017 »</strong></div>',
   words: ['signalement', 'statistiques', 'visibilité', 'cadrage médiatique'],
-  sourceLabel: 'SSMSI, Atlas départemental de la délinquance enregistrée en 2025, figure 2, p. 11', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-07/Atlas_NAT.pdf#page=11'
+  sourceLabel: 'SSMSI, Atlas départemental de la délinquance enregistrée en 2025, figure 2, p. 11', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-07/Atlas_NAT.pdf#page=11' 
 },
 {
-title: 'Quand un livre brise le silence',
-  question: 'En 2020, la championne de patinage artistique Sarah Abitbol publie le livre « Un si long silence », dans lequel elle témoigne des violences sexuelles subies de la part de son ancien entraîneur. Son récit marque le #MeToo du sport en France. Dans ce contexte de révélations, quel dispositif le ministère des Sports met-il en place ?',
-  hints: ['L’enjeu est de permettre aux personnes concernées d’être entendues et aux autorités d’agir pour protéger les pratiquant·es.'],
-  answers: ['Un fonds spécifique d’indemnisation des victimes de violences dans le sport.', 'Une cellule nationale chargée de recueillir et de traiter les signalements de violences dans le sport.', 'Un registre public national des entraîneurs mis en cause pour des violences.', 'Un tribunal spécialisé dans les violences commises en milieu sportif.'], correct: 1,
-  explanation: 'À la fin de 2019, dans le contexte des révélations sur les violences dans le sport, le ministère met en place la cellule Signal-sports. La publication du livre de Sarah Abitbol en 2020 contribue ensuite à donner une visibilité nationale à ce problème. Des personnes victimes ou témoins peuvent signaler des violences à cette cellule ; des enquêtes administratives et des mesures de protection peuvent suivre. Ce dispositif illustre comment la mobilisation et les récits de victimes peuvent contribuer à faire évoluer la réponse des institutions. Un témoignage écrit peut avoir des conséquences bien au-delà du livre lui-même.',
+  title: 'Quand un livre brise le silence',
+  question: 'En 2020, la championne de patinage artistique Sarah Abitbol publie le livre « Un si long silence », dans lequel elle témoigne des violences sexuelles subies de la part de son ancien entraîneur. Son récit marque le #MeToo du sport en France. Dans ce contexte de révélations, quelle est la mission de la cellule Signal-sports, créée fin 2019 par le ministère des Sports ?',
+  hints: ['La cellule est un point de contact pour les personnes victimes ou témoins de violences dans le sport, amateur comme professionnel.'],
+  answers: ['Vérifier automatiquement les antécédents judiciaires des éducateurs sportifs lors des contrôles d’honorabilité.', 'Recueillir les signalements de violences et accompagner les services chargés des enquêtes administratives.', 'Juger au pénal les personnes mises en cause et prononcer des condamnations.', 'Verser directement les indemnités aux victimes après une décision de justice.'], correct: 1,
+  explanation: 'La cellule Signal-sports reçoit et traite les signalements de violences ; elle accompagne les services compétents dans les enquêtes administratives et peut orienter les personnes vers une aide. Des mesures de protection, comme une suspension ou une interdiction d’exercer, peuvent être prises par les autorités administratives compétentes. Le contrôle automatisé d’honorabilité relève d’un dispositif distinct ; la cellule ne prononce pas de condamnations pénales et ne verse pas d’indemnités. La publication du livre de Sarah Abitbol en 2020 a contribué à donner une visibilité nationale aux violences dans le sport. Un témoignage écrit peut avoir des conséquences bien au-delà du livre lui-même.',
   words: ['emprise', 'témoignage', 'signalement', 'protection'],
-  sourceLabel: 'Ministère des Sports — Cellule Signal-sports', source: 'https://www.sports.gouv.fr/cellule-signal-sports-63',
-  extraSourceLabel: 'Assemblée nationale — Commission d’enquête sur les fédérations sportives, audition de Roxana Maracineanu', extraSource: 'https://www.assemblee-nationale.fr/dyn/opendata/CRCANR5L16S2024PO825320N028.html'
+  sourceLabel: 'Ministère des Sports — Une campagne de promotion pour le dispositif Signal-sports', source: 'https://www.sports.gouv.fr/une-campagne-de-promotion-pour-le-dispositif-signal-sports-2565',
+  extraSourceLabel: 'Ministère des Sports — Le contrôle d’honorabilité', extraSource: 'https://www.sports.gouv.fr/controle-d-honorabilite-64' 
 },
 {
-title: 'Quand les mots de la loi changent',
+title: 'Quand la loi évolue',
   question: 'En novembre 2025, la loi française évolue au sujet du viol et des agressions sexuelles. Quel changement est adopté ?',
   hints: [],
   answers: ['L’allongement du délai de prescription pour les viols.', 'L’inscription explicite du non-consentement dans la définition du viol et des agressions sexuelles.', 'La création d’une infraction spécifique de soumission chimique.', 'La création d’une circonstance aggravante pour les violences sexuelles au sein du couple.'], correct: 1,
@@ -871,8 +881,13 @@ function metooCurrent(){return metooState[currentQuestionIndex];}
 function metooWords(q){return `<div class="metoo-words">${q.words.map(w=>`<span>${w}</span>`).join('')}</div>`;}
 function metooSource(q){return `<div class="metoo-source">Source : <a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br>Pour aller plus loin : <a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;}
 function metooEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function metooRecognizeText(v){
+function metooRecognizeText(v,q={}){
   const t=String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  if(q.textKind==='headline'){
+    if(/\b(?:pas|non)\s+(?:enregistrees?|recensees?|comptabilisees?|repertoriees?)\b/.test(t))return false;
+    return /\b(?:enregist(?:r[ea]e?s?|ree?s?)|enregis(?:t|r)rees?|enregitrees?|enregistres?|enregistre|recensees?|recenses?|comptabilisees?|comptabilises?|repertoriees?|repertories?)\b/.test(t)
+      || /\b(?:connues?|identifiees?|declarees?)\s+(?:de|par|a|aupres de)\s+(?:la\s+)?(?:police|gendarmerie|services de securite)\b/.test(t);
+  }
   if(/\b(?:pas|non)\s+(?:(?:un|le|du|de|ce|cette|la)\s+)?(?:bras|coude|manche)\b/.test(t))return false;
   return /\b(?:bras|bra|brs|brass|bras[s]?|coude|coudes|coude[rs]|coud|manche|manches|manch)\b/.test(t)
   || /\b(?:six[iy]eme|6eme|sixieme|6e|six)\s+(?:personne|femme|femmes|personnes)\b/.test(t)
@@ -887,7 +902,7 @@ function metooGrade(q,s){
     if(d<=15)return {tone:'medium',label:'≈ Assez proche',detail:`Écart de ${d} points de pourcentage.`};
     return {tone:'bad',label:'✕ Estimation éloignée',detail:`Écart de ${d} points de pourcentage.`};
   }
-  if(s.free){return metooRecognizeText(s.choice)?{tone:'good',label:'✓ Bonne réponse !'}:{tone:'medium',label:'Réponse non reconnue',detail:'Comparez votre réponse avec le détail attendu. Le quiz peut ne pas reconnaître certaines formulations pertinentes.'};}
+  if(s.free){return metooRecognizeText(s.choice,q)?{tone:'good',label:'✓ Bonne réponse !'}:{tone:'medium',label:'Réponse non reconnue',detail:'Comparez votre réponse avec la correction. Le quiz peut ne pas reconnaître certaines formulations pertinentes.'};}
   return s.choice===q.correct?{tone:'good',label:'✓ Bonne réponse !'}:{tone:'bad',label:'✕ Réponse incorrecte'};
 }
 function metooFeedback(q,s){
@@ -907,7 +922,7 @@ function displayMetoo(){
   const hintButton=!s.done&&s.hints<q.hints.length?`<button type="button" class="metoo-action" onclick="metooHint()">${s.hints?'Un autre indice':'Obtenir un indice'}</button>`:'';
   let start='',choices='',validate='';
   if(q.type==='text'&&!s.open&&!s.done){
-    start=`<form class="metoo-text-form" onsubmit="metooSubmitText(event)"><label for="metooText">Votre réponse (un mot ou quelques mots)</label><input id="metooText" class="metoo-text" type="text" autocomplete="off" maxlength="180" placeholder="Écrivez le détail que vous avez repéré…" value="${metooEscape(s.draft||'')}" oninput="metooTextInput(this.value)"><div class="metoo-actions"><button id="metooTextSubmit" type="submit" class="metoo-action primary" ${s.draft?.trim()?'':'disabled'}>Envoyer ma réponse</button></div></form>${hintButton?`<div class="metoo-actions">${hintButton}</div>`:''}`;
+    start=`<form class="metoo-text-form" onsubmit="metooSubmitText(event)"><label for="metooText">${q.textLabel||'Votre réponse (un mot ou quelques mots)'}</label><input id="metooText" class="metoo-text" type="text" autocomplete="off" maxlength="180" placeholder="${q.textPlaceholder||'Écrivez le détail que vous avez repéré…'}" value="${metooEscape(s.draft||'')}" oninput="metooTextInput(this.value)"><div class="metoo-actions"><button id="metooTextSubmit" type="submit" class="metoo-action primary" ${s.draft?.trim()?'':'disabled'}>Envoyer ma réponse</button></div></form>${hintButton?`<div class="metoo-actions">${hintButton}</div>`:''}`;
   }else if(!s.open&&!s.done){
     start=`<p class="metoo-reflect">Prenez un instant pour réfléchir avant de répondre.</p><div class="metoo-actions">${hintButton}<button class="metoo-action primary" onclick="metooOpen()">Répondre</button></div>`;
   }else if(s.free&&s.done){
