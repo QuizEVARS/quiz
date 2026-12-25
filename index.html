@@ -489,6 +489,18 @@ body{ padding: 5px; font-size: 15px; }
 .metoo-chart-wrap .metoo-figures{margin:0;padding:7px 4px 12px;}
 
 
+
+.metoo-speech-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.metoo-speech-cards>div{border:1px solid #cfe7df;background:#edf7f4;padding:11px 10px;border-radius:11px;text-align:center;min-width:0;line-height:1.35}
+.metoo-speech-cards span{font-size:1.55em;display:block;margin-bottom:3px}
+.metoo-speech-cards strong{display:block;color:#126856;margin-bottom:3px}
+.metoo-speech-cards small{display:block;font-size:.86em;color:#243b49}
+.metoo-sequence{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.metoo-step{display:flex;align-items:center;gap:10px;width:100%}
+.metoo-step-number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 29px;height:29px;border-radius:50%;background:#eef1f1;color:#546872;font-weight:800;font-size:.9em}
+.metoo-step.selected .metoo-step-number{background:#087b69;color:white}
+.metoo-sequence-correction{margin:8px 0 15px 25px;padding:0;line-height:1.5}
+.metoo-sequence-correction li{margin:5px 0;padding-left:4px}
 </style>
 </head>
 
@@ -826,25 +838,27 @@ const metooQuestions = [
   sourceLabel: 'SSMSI, Chiffres clés 2026, p. 10 (enquête VRS, faits subis en 2024)', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-11/SSMSI%20Chiffres%20cle%CC%81s%202026.pdf#page=10'
 },
 {
-  title: 'Au-delà des chiffres officiels',
-  question: 'Vous enquêtez sur les effets de #MeToo. Pour savoir si les violences sexuelles elles-mêmes sont devenues plus fréquentes, quelle autre source d’information permettrait le mieux de compléter ces chiffres ?',
-  visual: '<div class="metoo-chart-wrap"><div class="metoo-chart-label">Nombre de victimes de violences sexuelles enregistrées par la police et la gendarmerie en France</div><div class="metoo-figures"><div><span>2017</span><strong>≈ 57 000</strong></div><b aria-hidden="true">→</b><div><span>2025</span><strong>≈ 132 000</strong></div></div></div>',
-  hints: ['Souvenez-vous de la question précédente : la plupart des victimes ne portent pas plainte. Comment pourrait-on prendre en compte leur expérience ?'],
-  answers: ['Les statistiques des condamnations judiciaires pour violences sexuelles à différentes dates.', 'Une enquête représentative interrogeant la population sur les violences subies, avec des questions comparables à différentes dates.', 'Les chiffres de publication et de partage du hashtag #MeToo sur les réseaux sociaux.', 'Un classement des violences sexuelles enregistrées selon les lieux où elles se produisent.'], correct: 1,
-  explanation: 'Les données enregistrées par la police et la gendarmerie ont plus que doublé, mais elles ne permettent pas de mesurer à elles seules l’évolution de toutes les violences commises. Une enquête de victimation interroge directement un échantillon de la population, y compris les personnes qui n’ont pas porté plainte. Avec une méthode et des questions comparables d’une année à l’autre, elle permet de mieux estimer l’évolution des violences subies. Les condamnations, les hashtags et les lieux des faits enregistrés apportent d’autres informations, mais ne permettent pas directement de répondre à cette même question. Une hausse des signalements peut traduire une parole mieux entendue, sans que cela prouve à elle seule une hausse ou une baisse des violences.',
-  words: ['victimation', 'signalement', 'visibilité', 'prise de parole'],
+  title: 'Quatre façons de briser le silence',
+  question: 'Après avoir découvert des témoignages #MeToo, quatre personnes décident de parler des violences sexuelles qu’elles ont subies. Ces situations sont fictives. Combien de ces quatre démarches apparaîtront directement dans les statistiques de la police et de la gendarmerie ?',
+  visual: '<div class="metoo-speech-cards"><div><span aria-hidden="true">💬</span><strong>Alex</strong><small>Se confie à une personne de confiance.</small></div><div><span aria-hidden="true">📱</span><strong>Camille</strong><small>Publie son témoignage sur un réseau social.</small></div><div><span aria-hidden="true">☎️</span><strong>Lou</strong><small>Appelle une association d’aide aux victimes.</small></div><div><span aria-hidden="true">📝</span><strong>Sacha</strong><small>Dépose plainte à la police.</small></div></div>',
+  hints: [], direct: true,
+  answers: ['Une seule.', 'Deux.', 'Trois.', 'Les quatre.'], correct: 0,
+  revealVisual: '<div class="metoo-chart-wrap"><div class="metoo-chart-label">Victimes de violences sexuelles enregistrées par la police et la gendarmerie en France</div><div class="metoo-figures"><div><span>2017</span><strong>≈ 57 000</strong></div><b aria-hidden="true">→</b><div><span>2025</span><strong>≈ 132 000</strong></div></div></div>',
+  explanation: 'Seule la plainte de Sacha entre directement dans les statistiques policières. Pourtant, les quatre personnes ont brisé le silence. Depuis #MeToo, la libération de la parole passe aussi par les confidences, les associations, les réseaux sociaux, les livres et les témoignages dans les médias : elle ne se résume pas aux plaintes. Même les chiffres de la police peuvent refléter des paroles longtemps retenues : en 2023, 40 % des victimes de violences sexuelles hors cadre familial enregistrées avaient rapporté des faits antérieurs à cette année-là. La hausse des chiffres enregistrés peut donc traduire une parole qui se libère, sans mesurer à elle seule l’évolution du nombre réel de violences.',
+  words: ['confidence', 'libération de la parole', 'témoignage', 'visibilité', 'silence'],
   sourceLabel: 'SSMSI, Atlas départemental de la délinquance enregistrée en 2025, figure 2, p. 11', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-07/Atlas_NAT.pdf#page=11',
-  extraSourceLabel: 'SSMSI — Définition des enquêtes de victimation', extraSource: 'https://statistiques.interieur.gouv.fr/ssmsi/glossaire/victimation' 
+  extraSourceLabel: 'SSMSI — Les violences sexuelles hors cadre familial enregistrées en 2023', extraSource: 'https://statistiques.interieur.gouv.fr/ssmsi/publications/info-rapide-ndeg33-les-violences-sexuelles-hors-cadre-familial-enregistrees-par-les' 
 },
 {
   title: 'D’une voix à plusieurs voix',
-  question: 'En 2020, la championne de patinage artistique Sarah Abitbol publie « Un si long silence », où elle témoigne des violences sexuelles subies de la part de son ancien entraîneur. D’autres sportives prennent à leur tour la parole : c’est le #MeToo du sport. Si vous vouliez transposer ce passage d’un « je » à un « nous » dans une fiction, quel procédé d’écriture consiste à faire alterner plusieurs voix de personnages dans un même récit ?',
-  hints: ['Pensez au vocabulaire de la musique : plusieurs voix peuvent former un chœur.'],
-  answers: ['Un monologue intérieur.', 'Un récit choral.', 'Une ellipse narrative.', 'Un récit autobiographique.'], correct: 1,
-  explanation: 'Un récit choral (ou polyphonique) donne la parole à plusieurs personnages, qui racontent chacun une partie de l’histoire à partir de leur propre point de vue. Le livre de Sarah Abitbol est un témoignage individuel : dans le sillage de sa publication, d’autres sportives ont pris la parole. Leurs récits se font écho et rendent visible un problème collectif. Pour le concours, on pourrait s’inspirer de ce mécanisme en inventant plusieurs voix qui se répondent, par exemple celle d’une sportive, d’une coéquipière et d’un témoin. Il ne s’agit pas de raconter sa propre expérience : toutes les voix peuvent être fictives.',
-  words: ['récit choral', 'polyphonie', 'témoignage', 'parole collective'],
+  question: 'En 2020, la championne de patinage artistique Sarah Abitbol publie « Un si long silence », où elle témoigne des violences sexuelles subies de la part de son ancien entraîneur. D’autres sportives prennent ensuite la parole : c’est le #MeToo du sport. Reconstituez un enchaînement qui explique comment un témoignage individuel peut devenir un mouvement collectif.',
+  type: 'sequence', direct: true, hints: [],
+  answers: ['D’autres personnes se reconnaissent dans son témoignage.', 'La multiplication des témoignages rend le problème collectif visible.', 'Une personne raconte publiquement ce qu’elle a vécu.', 'Ces personnes prennent à leur tour la parole.'],
+  order: [2,0,3,1],
+  explanation: 'Un témoignage peut faire écho à d’autres expériences. En découvrant le récit de Sarah Abitbol, certaines personnes ont pu trouver les mots ou le courage de raconter leur propre histoire. La multiplication des témoignages permet de sortir de l’isolement et de faire apparaître un problème collectif, jusque-là peu visible. C’est l’un des mécanismes de #MeToo : une voix peut en entraîner d’autres, puis ces voix peuvent susciter une prise de conscience et des changements. Dans la réalité, ces étapes peuvent se chevaucher et personne n’est obligé de témoigner.',
+  words: ['écho', 'prise de conscience', 'solidarité', 'parole collective', 'isolement'],
   sourceLabel: 'RTL — #MeToo : en 2020, Sarah Abitbol a brisé l’omerta autour des violences sexuelles dans le sport', source: 'https://www.rtl.fr/actu/debats-societe/metoo-en-2020-sarah-abitbol-a-brise-l-omerta-autour-des-violences-sexuelles-dans-le-sport-7800944866',
-  extraSourceLabel: 'L’Inventoire — Alain André, le récit choral', extraSource: 'https://www.inventoire.com/alain-andre-le-recit-choral-lelaboration-dune-multiplicite-de-voix-narratives/' 
+  extraSourceLabel: 'TV5MONDE — #MeToo du patinage français : le témoignage de Sarah Abitbol', extraSource: 'https://information.tv5monde.com/terriennes/metoo-du-patinage-francais-sarah-abitbol-violee-par-son-entraineur-15-ans-32675' 
 },
 {
 title: 'Quand la loi évolue',
@@ -882,6 +896,10 @@ function metooRecognizeText(v){
   || /\b(?:anonyme|inconnue|sans visage|sans tete|hors champ|visage cache|visage masque|visage coupe|visage invisible|ne voit pas (?:son|le) visage|pas de visage|pas son visage|morceau de corps|partie du corps)\b/.test(t);
 }
 function metooGrade(q,s){
+  if(q.type==='sequence'){
+    const right=Array.isArray(s.choice)&&q.order.every((v,i)=>v===s.choice[i]);
+    return right?{tone:'good',label:'✓ Bon enchaînement !'}:{tone:'medium',label:'≈ Enchaînement à revoir',detail:'Comparez votre ordre avec celui proposé ci-dessous.'};
+  }
   if(q.type==='estimate'){
     const d=Math.abs(s.choice-q.correct);
     if(d===0)return {tone:'good',label:'✓ Exactement !',detail:'Vous avez trouvé la valeur exacte.'};
@@ -899,8 +917,9 @@ function metooFeedback(q,s){
 function metooResult(q,s){
   const heading=q.type==='estimate'?`Le chiffre : ${q.correct} sur 100`:'Ce qu’il faut retenir';
   const estimate=q.type==='estimate'?`<p><strong>Votre estimation :</strong> ${s.choice} sur 100.</p>`:'';
+  const sequence=q.type==='sequence'?'<p><strong>Un enchaînement possible :</strong></p><ol class="metoo-sequence-correction">'+q.order.map(i=>'<li>'+q.answers[i]+'</li>').join('')+'</ol>':'';
   const free=s.free?`<p><strong>Réponse attendue :</strong> ${q.answers[q.correct]}.</p>`:'';
-  return `<section class="metoo-result" id="metooResult" tabindex="-1">${metooFeedback(q,s)}<h3>💡 ${heading}</h3>${estimate}${free}${q.revealVisual||''}<p>${q.explanation}</p><strong>Mots pour écrire</strong>${metooWords(q)}${metooSource(q)}</section>`;
+  return `<section class="metoo-result" id="metooResult" tabindex="-1">${metooFeedback(q,s)}<h3>💡 ${heading}</h3>${estimate}${free}${sequence}${q.revealVisual||''}<p>${q.explanation}</p><strong>Mots pour écrire</strong>${metooWords(q)}${metooSource(q)}</section>`;
 }
 function displayMetoo(){
   const q=questions[currentQuestionIndex],s=metooCurrent();
@@ -915,7 +934,15 @@ function displayMetoo(){
   }else if(s.free&&s.done){
     choices=`<div class="metoo-free-answer ${metooGrade(q,s).tone}"><strong>Votre réponse</strong><span>${metooEscape(s.choice)}</span></div>`;
   }else if(s.open){
-    if(q.type==='estimate'){
+    if(q.type==='sequence'){
+      const chosen=s.order||[];
+      const indices=[...chosen,...q.answers.map((_,i)=>i).filter(i=>!chosen.includes(i))];
+      choices=`<p class="metoo-reflect">${s.done?'Votre enchaînement :':'Touchez les cartes dans l’ordre. Touchez une carte numérotée pour la retirer de votre sélection.'}</p><div class="metoo-sequence" role="group" aria-label="Étapes à remettre en ordre">${indices.map(i=>{
+        const position=chosen.indexOf(i);
+        return `<button type="button" class="metoo-answer metoo-step${position>=0?' selected':''}" aria-pressed="${position>=0}" ${s.done?'disabled':''} onclick="metooOrder(${i})"><span class="metoo-step-number" aria-label="${position>=0?'Étape '+(position+1):'Étape non sélectionnée'}">${position>=0?position+1:'–'}</span><span>${q.answers[i]}</span></button>`;
+      }).join('')}</div>`;
+      if(!s.done)validate=`<div class="metoo-actions"><button type="button" class="metoo-action" onclick="metooOrderClear()" ${chosen.length?'':'disabled'}>Effacer l’ordre</button><button type="button" class="metoo-action primary" onclick="metooOrderSubmit()" ${chosen.length===q.answers.length?'':'disabled'}>Vérifier l’ordre →</button></div>`;
+    }else if(q.type==='estimate'){
       choices=`<div class="metoo-estimate"><label for="metooRange">Votre estimation (sur 100)</label><output id="metooGuess" for="metooRange"${s.done?` class="metoo-estimate-${metooGrade(q,s).tone}"`:''}>${s.choice===null?'À vous de choisir':s.choice+' / 100'}</output><input id="metooRange" class="metoo-range" type="range" min="0" max="100" value="${s.choice===null?50:s.choice}" oninput="metooEstimate(this.value)" onchange="metooEstimate(this.value)" onclick="metooEstimate(this.value)" ${s.done?'disabled':''}><div class="metoo-range-labels"><span>0</span><span>100</span></div>${s.done?'':`<div class="metoo-actions"><button class="metoo-action" onclick="metooAdjust(-1)" aria-label="Diminuer l’estimation de un">− 1</button><button class="metoo-action" onclick="metooAdjust(1)" aria-label="Augmenter l’estimation de un">+ 1</button></div>`}</div>`;
       if(!s.done)validate=`<div class="metoo-actions">${hintButton}<button id="metooValidate" class="metoo-action primary" onclick="metooValidate()" ${s.choice===null?'disabled':''}>Envoyer mon estimation →</button></div>`;
     }else{
@@ -937,6 +964,9 @@ function metooOpen(){if(questions[currentQuestionIndex].type==='text')return;met
 function metooTextInput(value){const s=metooCurrent();if(s.done||s.open)return;s.draft=String(value).slice(0,180);document.getElementById('metooTextSubmit').disabled=!s.draft.trim();}
 function metooSubmitText(event){event?.preventDefault();const s=metooCurrent();if(s.done||s.open||!s.draft?.trim()||questions[currentQuestionIndex].type!=='text')return;s.choice=s.draft.trim();s.free=true;s.open=true;metooValidate();}
 function metooChoose(i){const s=metooCurrent();if(!s.open||s.done)return;s.choice=i;metooValidate();}
+function metooOrder(i){const q=questions[currentQuestionIndex],s=metooCurrent();if(q.type!=='sequence'||!s.open||s.done||!Number.isInteger(i)||i<0||i>=q.answers.length)return;const chosen=s.order||[];s.order=chosen.includes(i)?chosen.filter(v=>v!==i):[...chosen,i];displayMetoo();}
+function metooOrderClear(){const q=questions[currentQuestionIndex],s=metooCurrent();if(q.type!=='sequence'||s.done)return;s.order=[];displayMetoo();}
+function metooOrderSubmit(){const q=questions[currentQuestionIndex],s=metooCurrent();if(q.type!=='sequence'||!s.open||s.done||s.order?.length!==q.answers.length)return;s.choice=s.order.slice();metooValidate();}
 function metooEstimate(value){const s=metooCurrent();if(!s.open||s.done)return;s.choice=Math.max(0,Math.min(100,Number(value)));document.getElementById('metooGuess').textContent=s.choice+' / 100';document.getElementById('metooRange').value=s.choice;document.getElementById('metooValidate').disabled=false;}
 function metooAdjust(delta){const s=metooCurrent();metooEstimate((s.choice===null?50:s.choice)+delta);}
 function metooValidate(){const s=metooCurrent();if(!s.open||s.choice===null||s.done)return;s.done=true;userAnswers[currentQuestionIndex]=s.choice;displayMetoo();updateNavigation();updateProgress();document.getElementById('metooResult').focus({preventScroll:true});document.getElementById('metooResult').scrollIntoView({behavior:'smooth',block:'nearest'});}
@@ -952,9 +982,9 @@ function showMetooFinal(){
 }
 function buildMetooReview(){return questions.map((q,i)=>{
   const s=metooState[i];
-  const response=q.type==='estimate'?`${s.choice} sur 100`:s.free?metooEscape(s.choice):q.answers[s.choice];
-  const expected=q.type==='estimate'?`${q.correct} sur 100`:q.answers[q.correct];
-  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3>${metooFeedback(q,s)}<div><strong>Votre réponse :</strong> ${response}</div><div><strong>Bonne réponse :</strong> ${expected}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br><a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;
+  const response=q.type==='sequence'?s.choice.map(i=>q.answers[i]).join(' → '):q.type==='estimate'?`${s.choice} sur 100`:s.free?metooEscape(s.choice):q.answers[s.choice];
+  const expected=q.type==='sequence'?q.order.map(i=>q.answers[i]).join(' → '):q.type==='estimate'?`${q.correct} sur 100`:q.answers[q.correct];
+  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3>${metooFeedback(q,s)}<div><strong>Votre réponse :</strong> ${response}</div><div><strong>${q.type==='sequence'?'Enchaînement proposé :':'Bonne réponse :'}</strong> ${expected}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br><a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;
 }).join('');}
 
 
