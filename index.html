@@ -846,24 +846,24 @@ function metooResult(q,s){
 function displayMetoo(){
   const q = questions[currentQuestionIndex];
   const s = metooCurrent();
-  const intro = currentQuestionIndex === 0 ? `<div class="metoo-intro"><strong>#MeToo : 10 ans après · Concours « Tu vois le genre ! »</strong>8 défis pour découvrir le thème et trouver des idées d’écriture. Échangez entre vous, proposez une hypothèse puis découvrez les réponses. Aucun score, aucune expérience personnelle à raconter.</div>` : '';
+  const intro = currentQuestionIndex === 0 ? `<div class="metoo-intro"><strong>#MeToo : 10 ans après · Concours « Tu vois le genre ! »</strong>8 défis pour découvrir le thème et trouver des idées d’écriture. Réfléchissez seul·e ou à plusieurs, puis découvrez les réponses et leurs explications. Aucun score, aucune expérience personnelle à raconter.</div>` : '';
   const hints = q.hints.slice(0,s.hints).map((h,i)=>`<div class="metoo-hint" role="status"><strong>💡 Indice ${i+1}</strong>${h}</div>`).join('');
   const hintButton = !s.done && s.hints < q.hints.length ? `<button class="metoo-action" onclick="metooHint()">${s.hints ? 'Un autre indice' : 'Obtenir un indice'}</button>` : '';
-  const start = !s.open ? `<p class="metoo-reflect">Prenez un instant pour observer, discuter et imaginer une réponse.</p><div class="metoo-actions">${hintButton}<button class="metoo-action primary" onclick="metooOpen()">Nous avons une hypothèse →</button></div>` : '';
+  const start = !s.open ? `<p class="metoo-reflect">Prenez un instant pour réfléchir à une réponse avant de consulter les propositions.</p><div class="metoo-actions">${hintButton}<button class="metoo-action primary" onclick="metooOpen()">Proposition de réponse</button></div>` : '';
   let choices = '';
   if(s.open){
     if(q.type==='estimate'){
       choices = `<div class="metoo-estimate"><label for="metooRange">Votre estimation (sur 100)</label><output id="metooGuess" for="metooRange">${s.choice===null?'À vous de choisir':s.choice+' / 100'}</output><input id="metooRange" class="metoo-range" type="range" min="0" max="100" value="${s.choice===null?50:s.choice}" oninput="metooEstimate(this.value)" onchange="metooEstimate(this.value)" onclick="metooEstimate(this.value)" ${s.done?'disabled':''}><div class="metoo-range-labels"><span>0</span><span>100</span></div>${s.done?'':`<div class="metoo-actions"><button class="metoo-action" onclick="metooAdjust(-1)" aria-label="Diminuer l’estimation de un">− 1</button><button class="metoo-action" onclick="metooAdjust(1)" aria-label="Augmenter l’estimation de un">+ 1</button></div>`}</div>`;
     }else{
-      choices = `<div class="metoo-answers" role="group" aria-label="Hypothèses proposées">${q.answers.map((a,i)=>`<button class="metoo-answer${s.choice===i?' selected':''}${s.done&&!q.reflection&&q.correct===i?' expected':''}" aria-pressed="${s.choice===i}" ${s.done?'disabled':''} onclick="metooChoose(${i})">${a}${s.choice===i?'<small>Votre hypothèse</small>':''}${s.done&&!q.reflection&&q.correct===i?'<small>Réponse attendue</small>':''}</button>`).join('')}</div>`;
+      choices = `<div class="metoo-answers" role="group" aria-label="Propositions de réponse">${q.answers.map((a,i)=>`<button class="metoo-answer${s.choice===i?' selected':''}${s.done&&!q.reflection&&q.correct===i?' expected':''}" aria-pressed="${s.choice===i}" ${s.done?'disabled':''} onclick="metooChoose(${i})">${a}${s.choice===i?'<small>Votre réponse</small>':''}${s.done&&!q.reflection&&q.correct===i?'<small>Réponse attendue</small>':''}</button>`).join('')}</div>`;
     }
   }
-  const validate = s.open&&!s.done ? `<div class="metoo-actions">${hintButton}<button id="metooValidate" class="metoo-action primary" onclick="metooValidate()" ${s.choice===null?'disabled':''}>Valider notre hypothèse →</button></div>` : '';
+  const validate = s.open&&!s.done ? (q.type==='estimate' ? `<div class="metoo-actions">${hintButton}<button id="metooValidate" class="metoo-action primary" onclick="metooValidate()" ${s.choice===null?'disabled':''}>Envoyer mon estimation →</button></div>` : (hintButton ? `<div class="metoo-actions">${hintButton}</div>` : '')) : '';
   document.getElementById('questionsContainer').innerHTML = `<article class="question-card active metoo-card">${intro}<span class="metoo-kicker">Défi ${currentQuestionIndex+1} / ${questions.length}</span><h2 class="metoo-title">${q.title}</h2><div class="question">${q.question}</div>${q.visual||''}${hints}${start}${choices}${validate}${s.done?metooResult(q,s):''}</article>`;
 }
 function metooHint(){const s=metooCurrent();if(s.done)return;if(s.hints<questions[currentQuestionIndex].hints.length)s.hints++;displayMetoo();}
 function metooOpen(){metooCurrent().open=true;displayMetoo();document.querySelector('.metoo-answer, .metoo-range')?.focus({preventScroll:true});}
-function metooChoose(i){const s=metooCurrent();if(!s.open||s.done)return;s.choice=i;displayMetoo();document.querySelectorAll('.metoo-answer')[i]?.focus({preventScroll:true});}
+function metooChoose(i){const s=metooCurrent();if(!s.open||s.done)return;s.choice=i;metooValidate();}
 function metooEstimate(value){const s=metooCurrent();if(!s.open||s.done)return;s.choice=Math.max(0,Math.min(100,Number(value)));document.getElementById('metooGuess').textContent=s.choice+' / 100';document.getElementById('metooRange').value=s.choice;document.getElementById('metooValidate').disabled=false;}
 function metooAdjust(delta){const s=metooCurrent();metooEstimate((s.choice===null?50:s.choice)+delta);}
 function metooValidate(){const s=metooCurrent();if(!s.open||s.choice===null||s.done)return;s.done=true;userAnswers[currentQuestionIndex]=s.choice;displayMetoo();updateNavigation();updateProgress();document.getElementById('metooResult').focus({preventScroll:true});document.getElementById('metooResult').scrollIntoView({behavior:'smooth',block:'nearest'});}
@@ -880,7 +880,7 @@ function showMetooFinal(){
 function buildMetooReview(){return questions.map((q,i)=>{
   const s=metooState[i];
   const response=q.type==='estimate'?`${s.choice} sur 100`:q.answers[s.choice];
-  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3><div><strong>Votre hypothèse :</strong> ${response}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a></div>`;
+  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3><div><strong>Votre réponse :</strong> ${response}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a></div>`;
 }).join('');}
 
 function selectMode(mode){
