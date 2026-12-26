@@ -838,16 +838,20 @@ const metooQuestions = [
   sourceLabel: 'SSMSI, Chiffres clés 2026, p. 10 (enquête VRS, faits subis en 2024)', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-11/SSMSI%20Chiffres%20cle%CC%81s%202026.pdf#page=10'
 },
 {
-  title: 'Quatre façons de briser le silence',
-  question: 'Après avoir découvert des témoignages #MeToo, quatre personnes décident de parler des violences sexuelles qu’elles ont subies. Ces situations sont fictives. Combien de ces quatre démarches apparaîtront directement dans les statistiques de la police et de la gendarmerie ?',
-  visual: '<div class="metoo-speech-cards"><div><span aria-hidden="true">💬</span><strong>Alex</strong><small>Se confie à une personne de confiance.</small></div><div><span aria-hidden="true">📱</span><strong>Camille</strong><small>Publie son témoignage sur un réseau social.</small></div><div><span aria-hidden="true">☎️</span><strong>Lou</strong><small>Appelle une association d’aide aux victimes.</small></div><div><span aria-hidden="true">📝</span><strong>Sacha</strong><small>Dépose plainte à la police.</small></div></div>',
+  title: 'Parler, à quel prix ?',
+  question: 'Quel obstacle à la libération de la parole ces trois situations réelles mettent-elles en évidence ?',
+  visual: '<div class="metoo-timeline"><div><strong>2017</strong><span><b>🎬 Le cinéma</b><br>Après les témoignages d’Ashley Judd et de Mira Sorvino contre Harvey Weinstein, le réalisateur Peter Jackson révèle que la société du producteur lui avait déconseillé de recruter ces deux actrices pour <i>Le Seigneur des anneaux</i>. Weinstein conteste les avoir fait écarter.</span></div><div><strong>2018</strong><span><b>🍔 La restauration rapide</b><br>Aux États-Unis, des employées de McDonald’s dénoncent le harcèlement sexuel de leurs supérieurs. Certaines disent avoir subi des représailles après leur signalement. Une grève est organisée dans dix villes, dans le sillage de #MeToo.</span></div><div><strong>2022</strong><span><b>⚽ Le football professionnel</b><br>Des enquêtes sur le football féminin américain mettent au jour des violences sexuelles et des abus commis par des entraîneurs. Des joueuses rapportent avoir été privées de temps de jeu après avoir dénoncé certains comportements.</span></div></div>',
   hints: [], direct: true,
-  answers: ['Une seule.', 'Deux.', 'Trois.', 'Les quatre.'], correct: 0,
-  revealVisual: '<div class="metoo-chart-wrap"><div class="metoo-chart-label">Victimes de violences sexuelles enregistrées par la police et la gendarmerie en France</div><div class="metoo-figures"><div><span>2017</span><strong>≈ 57 000</strong></div><b aria-hidden="true">→</b><div><span>2025</span><strong>≈ 132 000</strong></div></div></div>',
-  explanation: 'Seule la plainte de Sacha entre directement dans les statistiques policières. Pourtant, les quatre personnes ont brisé le silence. Depuis #MeToo, la libération de la parole passe aussi par les confidences, les associations, les réseaux sociaux, les livres et les témoignages dans les médias : elle ne se résume pas aux plaintes. Même les chiffres de la police peuvent refléter des paroles longtemps retenues : en 2023, 40 % des victimes de violences sexuelles hors cadre familial enregistrées avaient rapporté des faits antérieurs à cette année-là. La hausse des chiffres enregistrés peut donc traduire une parole qui se libère, sans mesurer à elle seule l’évolution du nombre réel de violences.',
-  words: ['confidence', 'libération de la parole', 'témoignage', 'visibilité', 'silence'],
-  sourceLabel: 'SSMSI, Atlas départemental de la délinquance enregistrée en 2025, figure 2, p. 11', source: 'https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-07/Atlas_NAT.pdf#page=11',
-  extraSourceLabel: 'SSMSI — Les violences sexuelles hors cadre familial enregistrées en 2023', extraSource: 'https://statistiques.interieur.gouv.fr/ssmsi/publications/info-rapide-ndeg33-les-violences-sexuelles-hors-cadre-familial-enregistrees-par-les' 
+  answers: ['La difficulté à reconnaître les violences subies.', 'Le risque de subir des représailles et de compromettre son avenir professionnel.', 'La difficulté à trouver d’autres personnes ayant vécu des situations similaires.', 'Le manque de moyens pour rendre son témoignage public.'], correct: 1,
+  explanation: 'Dénoncer des violences n’est pas seulement une question de courage. Quand une personne dispose d’un pouvoir sur notre emploi, nos revenus ou notre carrière, parler peut signifier risquer de perdre un rôle, un salaire ou la possibilité de pratiquer sa passion. Le silence peut alors être une manière de se protéger, et non une forme d’acceptation des violences.<br><br>En donnant une dimension collective à des témoignages individuels, #MeToo contribue à modifier ces rapports de force : une victime peut trouver le soutien d’autres personnes, de collègues, de syndicats ou d’associations. Les témoignages mettent aussi en lumière les responsabilités des institutions qui laissent perdurer les violences. Le mouvement ne concerne donc pas uniquement les célébrités : il touche aussi des personnes dont l’emploi est précaire.<br><br><strong>Libérer la parole, ce n’est pas seulement encourager les victimes à parler : c’est aussi faire en sorte qu’elles puissent être entendues sans craindre de représailles.</strong>',
+  words: ['domination', 'dépendance', 'représailles', 'précarité', 'contre-pouvoir', 'solidarité'],
+  sources: [
+    {label:'Reuters — Weinstein conteste avoir écarté Ashley Judd et Mira Sorvino (2017)',url:'https://www.stabroeknews.com/2017/12/20/entertainment/462959/'},
+    {label:'Associated Press — Signalements de harcèlement et de représailles chez McDonald’s (mai 2018)',url:'https://www.latimes.com/business/la-fi-mcdonalds-harassment-20180522-story.html'},
+    {label:'AFP — Des employé·es de McDonald’s en grève contre le harcèlement (septembre 2018)',url:'https://medias24.com/agence-presse/des-employes-americains-de-mcdonalds-en-greve-pour-denoncer-le-harcelement/'},
+    {label:'AFP — Les violences sexuelles dans le football féminin américain (octobre 2022)',url:'https://www.20minutes.fr/sport/4003587-20221004-agressions-sexuelles-pratique-systemique-football-feminin-etats-unis-selon-rapport'},
+    {label:'NWSL et NWSLPA — Rapport d’enquête conjoint, décembre 2022, p. 83 (en anglais)',url:'https://www.weil.com/-/media/files/pdfs/2022/december/report-of-the-nwsl-nwslpa-joint-investigative-team.pdf#page=83'}
+  ]
 },
 {
   title: 'D’une voix à plusieurs voix',
@@ -885,7 +889,8 @@ let metooState = [];
 
 function metooCurrent(){return metooState[currentQuestionIndex];}
 function metooWords(q){return `<div class="metoo-words">${q.words.map(w=>`<span>${w}</span>`).join('')}</div>`;}
-function metooSource(q){return `<div class="metoo-source">Source : <a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br>Pour aller plus loin : <a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;}
+function metooSourceLinks(q){return q.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join('<br>');}
+function metooSource(q){if(q.sources)return `<div class="metoo-source">Sources :<br>${metooSourceLinks(q)}</div>`;return `<div class="metoo-source">Source : <a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br>Pour aller plus loin : <a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;}
 function metooEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function metooRecognizeText(v){
   const t=String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -984,7 +989,7 @@ function buildMetooReview(){return questions.map((q,i)=>{
   const s=metooState[i];
   const response=q.type==='sequence'?s.choice.map(i=>q.answers[i]).join(' → '):q.type==='estimate'?`${s.choice} sur 100`:s.free?metooEscape(s.choice):q.answers[s.choice];
   const expected=q.type==='sequence'?q.order.map(i=>q.answers[i]).join(' → '):q.type==='estimate'?`${q.correct} sur 100`:q.answers[q.correct];
-  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3>${metooFeedback(q,s)}<div><strong>Votre réponse :</strong> ${response}</div><div><strong>${q.type==='sequence'?'Enchaînement proposé :':'Bonne réponse :'}</strong> ${expected}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br><a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}</div>`;
+  return `<div class="metoo-review"><h3>${i+1}. ${q.title}</h3>${metooFeedback(q,s)}<div><strong>Votre réponse :</strong> ${response}</div><div><strong>${q.type==='sequence'?'Enchaînement proposé :':'Bonne réponse :'}</strong> ${expected}</div><div style="margin-top:7px">${q.explanation}</div><strong>Mots pour écrire</strong>${metooWords(q)}${q.sources?metooSourceLinks(q):`<a href="${q.source}" target="_blank" rel="noopener noreferrer">${q.sourceLabel}</a>${q.extraSource?`<br><a href="${q.extraSource}" target="_blank" rel="noopener noreferrer">${q.extraSourceLabel}</a>`:''}`}</div>`;
 }).join('');}
 
 
